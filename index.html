@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happiest 20th Birthday my love ❤️</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-pink: #ff4f88;
+        --soft-blue: #a8d8ff;
+        --glass: rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #a8d8ff 0%, #f5d1e6 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* GLASSMORPHISM CARD (PAGE 1) */
+    .container {
+        width: 90%;
+        max-width: 400px;
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        padding: 30px;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .photo-box {
+        background: white;
+        padding: 12px 12px 35px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        width: 160px;
+        margin: 0 auto 20px;
+        transform: rotate(-3deg);
+        position: relative;
+    }
+    .photo-box img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px; }
+    .teddy { position: absolute; bottom: -10px; right: -10px; font-size: 45px; }
+
+    .pass-dots { font-size: 32px; letter-spacing: 12px; margin-bottom: 20px; color: #4d7cff; font-weight: bold; min-height: 48px; }
+    
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .num-btn {
+        padding: 15px; font-size: 18px; border: none; border-radius: 15px;
+        background: white; cursor: pointer; transition: 0.2s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* PAGES */
+    #secondPage, #fourthPage { 
+        display: none; position: fixed; inset: 0; 
+        justify-content: center; align-items: center; z-index: 10;
+    }
+    
+    #secondPage { background: url(https://i.postimg.cc/W3tVHsVg/ph.jpg) no-repeat center center/cover; }
+    #fourthPage { background: url(https://i.postimg.cc/q7J428Zs/grind-jpg.jpg) no-repeat center center/cover; }
+
+    .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); z-index: 1; }
+
+    /* CAKE */
+    #thirdPage { display: none; flex-direction: column; align-items: center; width: 100%; z-index: 5; }
+    .cake {
+        position: relative; width: 200px; height: 120px; background: #f4e1d2;
+        border-radius: 20px 20px 5px 5px; margin: 40px auto;
+        border-bottom: 8px solid #634133;
+    }
+    .flame {
+        width: 18px; height: 25px; background: orange; border-radius: 50% 50% 20% 20%;
+        position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+        animation: flicker 0.3s infinite alternate;
+    }
+
+    /* FINAL BOX */
+    .love-container {
+        position: relative; z-index: 2; display: flex; flex-direction: column;
+        background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 25px;
+        width: 90%; max-width: 600px; max-height: 85vh; gap: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4); overflow-y: auto; align-items: center;
+    }
+    .love-content { display: flex; gap: 20px; align-items: center; }
+    .love-container img { width: 150px; height: 200px; object-fit: cover; border-radius: 15px; }
+    .msg-text h2 { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--primary-pink); margin: 0; }
+    
+    /* 1000 TIMES ANIMATION BUTTON */
+    #magicBtn {
+        background: linear-gradient(45deg, #ff4f88, #ff8da1);
+        color: white; border: none; padding: 12px 25px;
+        border-radius: 50px; font-weight: bold; cursor: pointer;
+        box-shadow: 0 5px 15px rgba(255, 79, 136, 0.4);
+        transition: 0.3s;
+    }
+    #magicBtn:hover { transform: scale(1.05); }
+
+    /* FLOATING TEXT STYLE */
+    .floating-love {
+        position: fixed; pointer-events: none; z-index: 9999;
+        font-weight: bold; font-family: 'Great Vibes', cursive;
+        animation: floatUp 3s forwards ease-in;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(0.5); opacity: 1; }
+        100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes flicker { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.1); } }
+
+    @media (max-width: 500px) {
+        .love-content { flex-direction: column; text-align: center; }
+    }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: PASSCODE -->
+<div class="container" id="firstPage">
+    <div class="photo-box"><img src=https://i.postimg.cc/gkLJ0qfR/main-jpg.jpg><div class="teddy">🧸</div></div>
+    <h2>Guess Karo 🔪</h2>
+    <div class="pass-dots" id="display">_ _ _ _</div>
+    <div class="numpad">
+        <button class="num-btn" onclick="press('1')">1</button>
+        <button class="num-btn" onclick="press('2')">2</button>
+        <button class="num-btn" onclick="press('3')">3</button>
+        <button class="num-btn" onclick="press('4')">4</button>
+        <button class="num-btn" onclick="press('5')">5</button>
+        <button class="num-btn" onclick="press('6')">6</button>
+        <button class="num-btn" onclick="press('7')">7</button>
+        <button class="num-btn" onclick="press('8')">8</button>
+        <button class="num-btn" onclick="press('9')">9</button>
+        <button class="num-btn" onclick="clearInput()" style="color:red">C</button>
+        <button class="num-btn" onclick="press('0')">0</button>
+        <button class="num-btn" onclick="checkPass()" style="color:green">OK</button>
+    </div>
+</div>
+
+<!-- PAGE 2: QUESTION -->
+<div id="secondPage">
+    <div class="overlay"></div>
+    <div class="container" style="position:relative; z-index:2;">
+        <h1 style="font-family:'Great Vibes'; color:var(--primary-pink); font-size: 2.5rem;">Ready For The Surprise?</h1>
+        <button onclick="openThirdPage()" style="padding:10px 30px; background:var(--primary-pink); color:white; border:none; border-radius:20px; cursor:pointer;">Yes!</button>
+    </div>
+</div>
+
+<!-- PAGE 3: CAKE -->
+<div id="thirdPage">
+    <h1 id="ageText" style="color:white;">19 Years Old ❤️</h1>
+    <div class="cake">
+        <div class="flame" id="flame"></div>
+        <div style="position:absolute; bottom:15px; width:100%; text-align:center; font-size:12px; font-weight:bold;">RANI AMAN YADAV</div>
+    </div>
+    <button id="blowBtn" onclick="blowCandle()" style="padding:10px 25px; border-radius:20px; border:none; cursor:pointer;">Blow Candle 💨</button>
+    <button id="giftBtn" onclick="openFourthPage()" style="display:none; margin-top:20px; padding:10px 25px; background:#4d7cff; color:white; border:none; border-radius:20px; cursor:pointer;">Open Gift 🎁</button>
+</div>
+
+<!-- PAGE 4: FINAL -->
+<div id="fourthPage">
+    <div class="overlay"></div>
+    <div class="love-container">
+        <div class="love-content">
+            <img src=https://i.postimg.cc/nLJN6B8F/kiss-jpg.jpg>
+            <div class="msg-text">
+                <h2>Happy Birthday My Love ❤️</h2>
+                <p style="font-size: 0.9rem;">You are the most special person in my life, and I feel so lucky to have you. Thank you for always making me smile, supporting me, and filling my life with happiness. Every moment with you is beautiful and memorable. I pray that this year brings you lots of success, joy, love, and good health. You deserve all the happiness in the world because you are such an amazing person. Stay happy, keep smiling, and always be the wonderful girl you are. I love you so much and will always be there for you🧿🧿🧿🧿</p>
+            </div>
+        </div>
+        <!-- MAGIC BUTTON ADDED HERE -->
+        <button id="magicBtn" onclick="startMagic()">Chalo abh yeha click karo❤️</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let input = "";
+const password = "2805";
+
+function press(num) { if (input.length < 4) { input += num; updateDisplay(); } }
+function clearInput() { input = ""; updateDisplay(); }
+function updateDisplay() {
+    let dots = "";
+    for(let i=0; i<4; i++) dots += i < input.length ? "● " : "_ ";
+    document.getElementById("display").innerText = dots.trim();
+}
+
+function checkPass() {
+    if (input === password) {
+        document.getElementById("firstPage").style.display = "none";
+        document.getElementById("secondPage").style.display = "flex";
+    } else { alert("Passcode galat hai!"); clearInput(); }
+}
+
+function openThirdPage() {
+    document.getElementById("secondPage").style.display = "none";
+    document.getElementById("thirdPage").style.display = "flex";
+}
+
+function blowCandle() {
+    document.getElementById("flame").style.display = "none";
+    document.getElementById("ageText").innerText = "Happiest  20th Birthday My Love🎂";
+    document.getElementById("blowBtn").style.display = "none";
+    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+    setTimeout(() => document.getElementById("giftBtn").style.display = "block", 1000);
+}
+
+function openFourthPage() {
+    document.getElementById("thirdPage").style.display = "none";
+    document.getElementById("fourthPage").style.display = "flex";
+}
+
+// 1000 TIMES LOVE ANIMATION LOGIC
+function startMagic() {
+    let count = 0;
+    const interval = setInterval(() => {
+        if (count >= 1000) {
+            clearInterval(interval);
+            return;
+        }
+        createLoveText();
+        count++;
+    }, 10); // Spawns every 10ms for 1000 times
+}
+
+function createLoveText() {
+    const love = document.createElement('div');
+    love.className = 'floating-love';
+    love.innerText = "I Love You ❤️";
+    
+    // Random Position
+    love.style.left = Math.random() * 100 + "vw";
+    love.style.top = (Math.random() * 50 + 50) + "vh";
+    
+    // Random Size & Color
+    const colors = ['#ff4f88', '#ff1493', '#ff69b4', '#db7093', '#ff8da1'];
+    love.style.color = colors[Math.floor(Math.random() * colors.length)];
+    love.style.fontSize = (Math.random() * 20 + 15) + "px";
+    
+    document.body.appendChild(love);
+    
+    // Remove from DOM after animation
+    setTimeout(() => { love.remove(); }, 3000);
+}
+</script>
+</body>
+</html>
